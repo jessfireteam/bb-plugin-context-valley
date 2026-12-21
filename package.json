@@ -1,0 +1,63 @@
+{
+  "name": "bb-plugin-context-valley",
+  "version": "0.1.0",
+  "type": "module",
+  "keywords": [
+    "bb-plugin",
+    "wallpaper",
+    "context-window",
+    "landscape",
+    "background",
+    "pixel-art",
+    "token-usage"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Context Valley",
+    "description": "Watch a mountain lake grow into a neon harbor across eight paintings as your thread’s context fills.",
+    "branding": {
+      "icon": "./peaks.svg",
+      "experimental_icons": {
+        "peaks": "./peaks.svg"
+      }
+    },
+    "server": "./server.ts",
+    "app": "./app.tsx"
+  },
+  "bbMarketplace": {
+    "category": "themes-and-appearance",
+    "secondaryCategories": [
+      "token-usage-and-limits"
+    ],
+    "screenshots": [
+      "./screenshots/thread.jpg",
+      "./screenshots/first-light.jpg",
+      "./screenshots/skyline.jpg"
+    ]
+  },
+  "dependencies": {
+    "zod": "^4.6.5"
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "hono": "^4.13.27",
+    "typescript": "^5.7.0"
+  },
+  "scripts": {
+    "test": "node test.mjs && tsc",
+    "build": "bb plugin build .",
+    "test:ui": "node verify/release.mjs && node verify/check.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jessfireteam/bb-plugin-context-valley.git"
+  },
+  "author": "jessfireteam"
+}
