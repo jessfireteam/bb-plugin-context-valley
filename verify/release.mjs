@@ -19,4 +19,4 @@ for (const [i,name] of files.entries()){
   assert.equal(name,'era-'+i+'-'+hash+'.webp')
   assert.equal(image.toString('ascii',8,12),'WEBP')
 }
-console.log('Release IDs, artwork URLs and all eight WebPs verified.')
+console.log('Release IDs, artwork URLs and all twenty WebPs verified.')

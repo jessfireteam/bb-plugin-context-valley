@@ -2,7 +2,7 @@ import {landscapeFrame} from "./framing"
 import { useState, useEffect, useRef, useLayoutEffect, memo, type CSSProperties } from "react"
 import { createPortal } from "react-dom"
 import { definePluginApp, useSettings, useSdk, experimental_useThread, useRealtimeConnectionState } from "@get-bb/plugin-sdk/app"
-import { angle, stage, eras, progress } from "./eras"
+import { angle, stage, eras, progress, lastEra, range } from "./eras"
 import {thumbnails} from "./paintings"
 import {usePainting} from "./artwork"
 import { css } from "./style"
@@ -95,19 +95,21 @@ function useMargins(pane:HTMLElement|null, layer:React.RefObject<HTMLDivElement|
 
 // Tiny moving details drawn independently of the paintings.
 const Weather=memo(function Weather({era,cycle}:{era:number,cycle:number}){
-  const city=era>=5
+  if(era===lastEra) return null
+  const boarding=era===lastEra-1
+  const city=era>=11
   return <>
-    {cycle>0 && <svg viewBox="0 0 768 512" preserveAspectRatio="none" className="vl-far">
+    {cycle>0 && era<11 && <svg viewBox="0 0 768 512" preserveAspectRatio="none" className="vl-far">
       {Array.from({length:Math.min(50,cycle*12)},(_,i)=>{
-        const x=307+((i*17)%58), h=3+((i*7)%11)
-        return <g key={i}><rect x={x} y={244-h} height={h} width="3.5" fill="#505570"/><rect x={x+1} y={245-h} width="1" height="1" fill="#ffe19c"/></g>
+        const x=346+((i*17)%58), h=3+((i*7)%11)
+        return <g key={i}><rect x={x} y={283-h} height={h} width="3.5" fill="#505570"/><rect x={x+1} y={284-h} width="1" height="1" fill="#ffe19c"/></g>
       })}
     </svg>}
     {!city && <div className="vl-flight">{[0,1,2].map(i=><svg key={i} style={{left:i*14,top:i===1?0:6+i*2}} width="11" height="5" viewBox="0 0 11 5"><path d="M0 1Q4 0 5 4Q7 1 11 1" fill="none" stroke="#322822" strokeWidth="1.3"/></svg>)}</div>}
-    {Array.from({length:city?42:16},(_,i)=>{
+    {Array.from({length:boarding?22:city?42:16},(_,i)=>{
       const light=city && i>=16
-      const x=light? (i%2===0?12:77)+(i*5.32)%18 : 39+(i*7.19)%23
-      const y=light?46+(i*8.12)%15:73+(i*3.145)%12
+      const x=boarding ? (light?14:10)+(i*4.61)%11 : light ? (i%2===0?12:77)+(i*5.32)%18 : 42+(i*7.19)%16
+      const y=light?46+(i*8.12)%12:76+(i*3.145)%8
       return <i className={light?"vl-signal":"vl-ripple"} key={i} style={{left:x+"%",top:y+"%",animationDelay:-i*1.79+"s",animationDuration:3+i%6+"s"}}/>
     })}
   </>
@@ -148,13 +150,13 @@ function Gallery({id,reading,motion,exit}:{id:string,reading:Reading,motion:bool
   },[])
   useEffect(()=>{
     if(!playing || painting?.era!==era) return
-    const timer=setTimeout(()=>era===7?play(false):select(era+1),2400)
+    const timer=setTimeout(()=>era===lastEra?play(false):select(era+1),2400)
     return ()=>clearTimeout(timer)
   },[playing,era,painting])
   const choose=(i:number|null)=>{play(false);select(i)}
   return <dialog ref={ref} aria-label="Context Valley landscape" className="vl-dialog" onCancel={exit} onClick={e=>{if(e.target===e.currentTarget)exit()}} onKeyDown={e=>{
     if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
-      e.preventDefault();choose(Math.min(7,Math.max(0,era+(e.key==="ArrowRight"?1:-1))))
+      e.preventDefault();choose(Math.min(lastEra,Math.max(0,era+(e.key==="ArrowRight"?1:-1))))
     }
   }}>
     <div className="vl-card">
@@ -164,12 +166,12 @@ function Gallery({id,reading,motion,exit}:{id:string,reading:Reading,motion:bool
       </div>
       <section>
         <div className="vl-top">
-          <div><div className="vl-cap">VALLEY {String(reading.cycle+1).padStart(2,'0')}　 /　{eras[era][0]}–{era===7?100:eras[era+1][0]-1}%</div>
+          <div><div className="vl-cap">VALLEY {String(reading.cycle+1).padStart(2,'0')}　 /　{range(era)}</div>
           <h2>{eras[era][1]}</h2></div>
           <button type="button" className="vl-play" onClick={()=>{if(!playing)select(0);play(!playing)}}>{playing?"Ⅱ  Pause":"▶  Play all"}</button>
         </div>
-        <div className="vl-stages">{eras.map(([t,name],i)=><button type="button" key={t} title={name+" · "+t+"%"} aria-label={name} aria-pressed={i===era} onClick={()=>choose(i)}><img src={thumbnails[i]} alt=""/></button>)}</div>
-        <div className="vl-foot"><span>{reading.pct===null?"Waiting for context usage":(reading.estimated?"About ":"")+reading.pct+"% context used"} · {eras[current][1]}</span>
+        <div className="vl-stages">{eras.map(([t,name],i)=><button type="button" key={t} title={name+" · "+range(i)} aria-label={name} aria-pressed={i===era} onClick={()=>choose(i)}><img src={thumbnails[i]} alt=""/></button>)}</div>
+        <div className="vl-foot"><span>{reading.pct===null?"Waiting for context usage":(reading.estimated?"Estimated ":"")+(reading.pct>100?"Over 100%":reading.pct+"%")+" context used"} · {eras[current][1]}{current===lastEra && " · Consider compacting"}</span>
           {pick!==null && <button type="button" onClick={()=>choose(null)}>Back to live</button>}
         </div>
       </section>

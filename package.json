@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-context-valley",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "keywords": [
     "bb-plugin",
@@ -17,7 +17,7 @@
   },
   "bb": {
     "name": "Context Valley",
-    "description": "Watch a mountain lake grow into a neon harbor across eight paintings as your thread’s context fills.",
+    "description": "See how full your thread is through 20 paintings, from the first lakeside farmhouse to the last flight off Earth.",
     "branding": {
       "icon": "./peaks.svg",
       "experimental_icons": {
@@ -35,7 +35,8 @@
     "screenshots": [
       "./screenshots/thread.jpg",
       "./screenshots/first-light.jpg",
-      "./screenshots/skyline.jpg"
+      "./screenshots/skyline.jpg",
+      "./screenshots/last-boarding.jpg"
     ]
   },
   "dependencies": {

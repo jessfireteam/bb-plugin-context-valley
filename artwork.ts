@@ -5,7 +5,7 @@ const pending = new Map<number,Promise<string>>()
 const ready = new Map<number,string>()
 
 // Decode first so a slow download can't interrupt a crossfade. Cache URLs by
-// era (eight at most). Do not retain decoded Image objects or thread ids.
+// era. Do not retain decoded Image objects or thread ids.
 function fetchPainting(era:number) {
   let request=pending.get(era)
   if (!request) {

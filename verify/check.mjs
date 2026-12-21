@@ -21,20 +21,28 @@ console.log("loading");await import("../dist/app.js");console.log("loaded")
 const h=React.createElement
 const root=createRoot(document.getElementById("root"))
 const render=(...ids)=>root.render(h(React.Fragment,{},...ids.map((id,i)=>h("div",{key:i,"data-split-pane-id":i},h(Row,{threadId:id}),h("div",{"data-thread-window":""})))))
-const wait=async()=>{await new Promise(r=>setTimeout(r,180));console.log(read())}
-const read=()=>Array.from(document.querySelectorAll(".vl-layer"),n=>[+n.dataset.era,+n.dataset.cycle])
-render("a","b");await wait()
-assert.deepEqual(read(),[[0,0],[7,0]])
-for (const [i,pc] of [0,12,24,38,52,65,78,90].entries()){
-  stats.a=[pc,0];document.dispatchEvent(new window.Event("visibilitychange"));await wait()
-  assert.deepEqual(read(),[[i,0],[7,0]])
+async function expectPanes(expected){
+  const deadline=Date.now()+3000
+  while (Date.now()<deadline) {
+    await new Promise(resolve=>setTimeout(resolve,20))
+    if (JSON.stringify(read())===JSON.stringify(expected)) return
+  }
+  assert.deepEqual(read(),expected)
 }
-stats.a=[6,1];document.dispatchEvent(new window.Event("visibilitychange"));await wait()
-assert.deepEqual(read(),[[0,1],[7,0]])
+const read=()=>Array.from(document.querySelectorAll(".vl-layer"),n=>[+n.dataset.era,+n.dataset.cycle])
+render("a","b")
+await expectPanes([[0,0],[18,0]])
+for (const [i,pc] of [0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,76,82,88,100,100.001].entries()){
+  stats.a=[pc,0];document.dispatchEvent(new window.Event("visibilitychange"))
+  await expectPanes([[i,0],[18,0]])
+}
+assert.equal(document.querySelector('[data-era="19"] > :last-child .vl-still').childElementCount,0)
+stats.a=[4,1];document.dispatchEvent(new window.Event("visibilitychange"))
+await expectPanes([[0,1],[18,0]])
 assert.ok(document.querySelector('.vl-far'))
-render("b","a");await wait()
-assert.deepEqual(read(),[[7,0],[0,1]])
+render("b","a")
+await expectPanes([[18,0],[0,1]])
 root.unmount()
 assert.equal(read().length,0)
-console.log("Built Context Valley passed simulated two panes, eight live readings, compaction + horizon buildings, pane swap and cleanup.")
+console.log("Built Context Valley passed simulated two panes, twenty simulated readings, compaction + horizon buildings, pane swap and cleanup.")
 dom.window.close()

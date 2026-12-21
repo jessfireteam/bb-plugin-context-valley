@@ -1,8 +1,10 @@
-## A lake, eight eras
+## Civilization grows with context
 
-A farmhouse appears on the hillside. A village grows around the harbor. Sailing ships give way to steamships, then ferries. When your thread reaches 90% of its context window, the skyline lights up.
+A farmhouse appears on the hillside. A village grows around the harbor. Sailing ships give way to steamships, then ferries. The shipyard becomes a launch site. At 94% the ark is ready. Beyond 100%, only the abandoned lakebed remains. Some providers compact earlier, so you may see that last scene only in the gallery.
 
-The mountains stay in place across all eight paintings. The edges of the scene stay visible while the center fades behind your messages. Open a side panel and it covers part of the view without squeezing the landscape.
+Now you can FEEL how much context your session has left.
+
+The mountains stay in place across all twenty paintings. The edges of the scene stay visible while the center fades behind your messages. Open a side panel and it covers part of the view without squeezing the landscape.
 
 ## Explore the paintings
 
@@ -12,6 +14,6 @@ In **Settings → Plugins → Context Valley**, adjust the intensity at the edge
 
 ## How it works
 
-Each thread follows the context usage its provider reports to BB. After compaction, when BB summarizes the thread, the view flips and the scene follows the new reading. If the provider reports no usage, the valley stays at sunrise.
+Each thread follows the context usage its provider reports to BB. After compaction, when BB summarizes the thread, the view flips and the scene follows the new reading. If the provider reports no usage, the valley stays at First light.
 
 Requires BB 0.52 or later. The artwork ships with the plugin. It makes no model calls, reads no chat text and needs no additional account, API key or paid service.

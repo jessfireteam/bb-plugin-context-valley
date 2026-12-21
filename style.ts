@@ -23,7 +23,7 @@ export const css=`
 @keyframes vl-soar{0%{left:-10%;transform:translateY(0)}50%{transform:translateY(25px)}100%{left:110%;transform:translateY(-15px)}}
 @keyframes vl-glide{from{transform:scaleY(.45)}to{transform:scaleY(1.08)}}
 @keyframes vl-shine{0%,45%,100%{opacity:0}65%{opacity:.85}}
-.vl-dialog {box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(94vw,960px,calc(146dvh - 288px));min-width:min(94vw,400px);max-height:95dvh;border:0;border-radius:16px;overflow:auto;background:#181b1b;color:#fff9eb;box-shadow:0 30px 120px #0009;font:14px/1.4 Inter,system-ui,sans-serif;color-scheme:dark}
+.vl-dialog {box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:0;width:min(94vw,960px,calc(132dvh - 280px));min-width:min(94vw,400px);max-height:95dvh;border:0;border-radius:16px;overflow:auto;background:#181b1b;color:#fff9eb;box-shadow:0 30px 120px #0009;font:14px/1.4 Inter,system-ui,sans-serif;color-scheme:dark}
 .vl-dialog::backdrop{background:#080e15ba;backdrop-filter:blur(9px)}
 .vl-dialog button{font:inherit;color:inherit;cursor:pointer;transition:background .15s}
 .vl-dialog button:focus-visible{outline:2px solid #fff4bf;outline-offset:2px}
@@ -35,13 +35,13 @@ export const css=`
 .vl-dialog h2{font:normal clamp(23px,3.5vw,32px)/1.1 Georgia,serif;color:#fff9eb;margin:4px 0 0}
 .vl-dialog .vl-play{padding:8px 14px;border:1px solid #fff3;border-radius:22px;white-space:nowrap}
 .vl-dialog :is(.vl-close,.vl-play):hover{background:#434945}
-.vl-stages{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:14px 0 10px}
-.vl-stages button{border-radius:5px;overflow:hidden;opacity:.58;aspect-ratio:1.85;min-height:31px;padding:0}
+.vl-stages{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin:14px 0 10px}
+.vl-stages button{border-radius:5px;overflow:hidden;opacity:.58;aspect-ratio:1.85;width:100%;min-width:0;min-height:31px;padding:0;border:none}
 .vl-stages button:hover{opacity:.92}
 .vl-stages button[aria-pressed=true]{opacity:1;outline:2px solid #fbd5a1;outline-offset:1px}
-.vl-stages img{width:100%;height:100%;object-fit:cover}
+.vl-stages img{display:block;width:100%;height:100%;object-fit:cover}
 .vl-foot{font-size:13px;color:#bbc4c4;min-height:24px}
 .vl-foot button{color:#ffdaae;white-space:nowrap}
-@media(max-width:600px){.vl-dialog section{padding:14px}.vl-stages{gap:4px}.vl-foot{font-size:12px}.vl-dialog .vl-play{font-size:12px;padding:8px 10px}}
+@media(max-width:600px){.vl-dialog section{padding:14px}.vl-stages{gap:5px;grid-template-columns:repeat(5,minmax(0,1fr))}.vl-foot{font-size:12px}.vl-dialog .vl-play{font-size:12px;padding:8px 10px}}
 @media(prefers-reduced-motion:reduce){.vl-flight,.vl-ripple,.vl-signal{display:none}.vl-reveal{animation:none}}
 `
