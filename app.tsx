@@ -2,7 +2,7 @@ import {landscapeFrame} from "./framing"
 import { useState, useEffect, useRef, useLayoutEffect, memo, type CSSProperties } from "react"
 import { createPortal } from "react-dom"
 import { definePluginApp, useSettings, useSdk, experimental_useThread, useRealtimeConnectionState } from "@get-bb/plugin-sdk/app"
-import { angle, stage, eras, progress, lastEra, range } from "./eras"
+import { hueShift, stage, eras, progress, lastEra, range } from "./eras"
 import {thumbnails} from "./paintings"
 import {usePainting} from "./artwork"
 import { css } from "./style"
@@ -115,8 +115,8 @@ const Weather=memo(function Weather({era,cycle}:{era:number,cycle:number}){
   </>
 })
 const View=memo(function View({era,cycle,id,motion,src}:{src:string,era:number,cycle:number,id:string,motion:boolean}){
-  const {mirror,hue}=angle(id,cycle)
-  return <div aria-hidden="true" className="vl-view" style={{transform:mirror?"scaleX(-1)":undefined,filter:"hue-rotate("+hue+"deg)"}}>
+  const hue=hueShift(id,cycle)
+  return <div aria-hidden="true" className="vl-view" style={{filter:"hue-rotate("+hue+"deg)"}}>
     <img className="vl-paint" src={src} alt="" draggable={false}/>
     <div className={motion?"vl-ambient":"vl-still"}><Weather era={era} cycle={cycle}/></div>
   </div>

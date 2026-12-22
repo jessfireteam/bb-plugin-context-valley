@@ -42,9 +42,9 @@ export function range(era:number) {
   return eras[era][0]+'–'+end+'%'
 }
 
-// Repeatable across clients. Change the aspect of the bay after each compaction.
-export function angle(id:string, cycle:number){
+// Vary the palette while keeping each landmark on its original shore.
+export function hueShift(id:string, cycle:number){
   let n=0
   for(const c of id) n=(n*31+c.charCodeAt(0))|0
-  return {mirror:Boolean((n+cycle)&1), hue:(Math.abs(n+cycle*17)%15)-7}
+  return (Math.abs(n+cycle*17)%15)-7
 }

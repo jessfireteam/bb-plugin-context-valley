@@ -14,6 +14,6 @@ In **Settings → Plugins → Context Valley**, adjust the intensity at the edge
 
 ## How it works
 
-Each thread follows the context usage its provider reports to BB. After compaction, when BB summarizes the thread, the view flips and the scene follows the new reading. If the provider reports no usage, the valley stays at First light.
+Each thread follows the context usage its provider reports to BB. When BB summarizes a thread during compaction, the scene follows the new reading. Landmarks stay on the same shore across threads and after compaction. If the provider reports no usage, the valley stays at First light.
 
 Requires BB 0.52 or later. The artwork ships with the plugin. It makes no model calls, reads no chat text and needs no additional account, API key or paid service.

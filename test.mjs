@@ -1,4 +1,4 @@
-import {stage,progress,eras,angle,range,lastEra} from './eras.ts'
+import {stage,progress,eras,hueShift,range,lastEra} from './eras.ts'
 import assert from 'node:assert/strict'
 assert.equal(eras.length,20)
 for (const capacity of [100, 258400, 128003]) {
@@ -19,8 +19,9 @@ assert.equal(progress(NaN,100),null)
 assert.equal(progress(-1,10),null)
 assert.equal(progress(10,Infinity),null)
 assert.equal(stage(progress(97297,258400)),7)
-assert.notEqual(angle('thread',0).mirror,angle('thread',1).mirror)
-assert.deepEqual(angle('other',3),angle('other',3))
+assert.equal(hueShift('a',0),0)
+assert.equal(hueShift('b',0),1)
+assert.equal(hueShift('a',1),2)
 console.log("All 20 thresholds, missing/invalid usage, overflow, and valley changes passed")
 
 import {landscapeFrame} from './framing.ts'
