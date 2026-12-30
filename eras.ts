@@ -48,3 +48,17 @@ export function hueShift(id:string, cycle:number){
   for(const c of id) n=(n*31+c.charCodeAt(0))|0
   return (Math.abs(n+cycle*17)%15)-7
 }
+
+// The air over the painting changes in five bands, plus stillness after departure.
+// `fill` runs 0 to 1 across a band in quarter steps, so the air thickens between painting changes.
+const bands = [[0,20,'motes'],[20,45,'haze'],[45,55,'ash'],[55,88,'rain'],[88,100.5,'sparks']] as const
+export type Air = (typeof bands)[number][2] | 'dust'
+export function air(era:number, percent:number|null): {kind:Air, fill:number} {
+  if (era === lastEra) return {kind:'dust', fill:.5}
+  const at = eras[era][0]
+  const [lo,hi,kind] = bands.find(b=>at<b[1]) ?? bands[bands.length-1]
+  // A gallery preview has no live percentage, so it shows the middle of the band.
+  const inside = percent !== null && stage(percent) === era
+  const fill = inside ? Math.round(Math.min(1,Math.max(0,(percent-lo)/(hi-lo)))*4)/4 : .5
+  return {kind, fill}
+}

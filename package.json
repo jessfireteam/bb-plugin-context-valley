@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-context-valley",
-  "version": "0.2.1",
+  "version": "0.5.2",
   "type": "module",
   "keywords": [
     "bb-plugin",
@@ -34,6 +34,7 @@
     ],
     "screenshots": [
       "./screenshots/thread.jpg",
+      "./screenshots/people.jpg",
       "./screenshots/first-light.jpg",
       "./screenshots/skyline.jpg",
       "./screenshots/last-boarding.jpg"

@@ -17,8 +17,9 @@ window.HTMLDialogElement.prototype.showModal=function(){this.open=true}
 window.HTMLDialogElement.prototype.close=function(){this.open=false}
 globalThis.__bbPluginRuntime={react:React,reactDom,jsxRuntime,pluginSdkApp:{
   definePluginApp:register=>register({slots:{experimental_threadHeaderRow:r=>Row=r.component,experimental_threadAction:r=>gallery=r}}),
-  useSdk:()=>sdk,experimental_useThread:()=>({thread:{status:"active"}}),useSettings:()=>({values:{motion:false}}),useRealtimeConnectionState:()=>"connected"
+  useSdk:()=>sdk,experimental_useThread:()=>({thread:{status:"active"}}),useSettings:()=>({values:{motion:false,people:false}}),useRpc:()=>({call:async()=>({used:null})}),useRealtimeConnectionState:()=>"connected"
 }}
+globalThis.Event=window.Event;globalThis.CustomEvent=window.CustomEvent
 console.log("loading");await import("../dist/app.js");console.log("loaded")
 const h=React.createElement
 const root=createRoot(document.getElementById("root"))

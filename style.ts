@@ -12,13 +12,31 @@ export const css=`
 .vl-layer .vl-view {inset:50% auto auto var(--vl-left,0px);width:var(--vl-width,100%);height:auto;aspect-ratio:3/2;translate:0 -50%}
 .vl-reveal {animation:vl-landfall 2s ease-in-out both}
 .vl-far{opacity:.55}
+.vl-people{position:absolute;left:12px;right:12px;bottom:100%;pointer-events:none;z-index:1}
+.vl-people canvas{display:block;width:100%;image-rendering:pixelated}
 .vl-flight{position:absolute;top:19%;left:0;width:44px;height:20px;animation:vl-soar 63s linear -13s infinite}
 .vl-flight svg{position:absolute;animation:vl-glide 1.8s ease-in-out infinite alternate}
 .vl-flight svg:nth-child(2){animation-delay:-1.1s}
 .vl-flight svg:last-child{animation-delay:-.6s}
 .vl-signal,.vl-ripple{position:absolute;background:#ffdfa3;animation:vl-shine 4s ease infinite;height:2px;width:2px;box-shadow:0 0 5px #ffa54c}
 .vl-ripple{width:.8%;height:1px;background:#ffffda}
-.vl-still :is(.vl-flight,.vl-signal,.vl-ripple){display:none}
+.vl-still :is(.vl-flight,.vl-signal,.vl-ripple,.vl-air){display:none}
+.vl-sky{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;container-type:size}
+.vl-air{position:absolute;width:3px;height:3px;border-radius:50%;opacity:0;animation:vl-drift linear infinite;will-change:transform,opacity}
+.vl-mote{background:#ffe9b0;box-shadow:0 0 6px 1px #ffd98a}
+.vl-wisp{width:30%;height:5%;background:radial-gradient(closest-side,#e4dfd6,transparent);filter:blur(14px);animation-name:vl-waft}
+.vl-ash{background:#cfc8bd;animation-name:vl-sift}
+.vl-ember{background:#ffb054;box-shadow:0 0 7px 1px #ff8a3c;animation-name:vl-rise}
+.vl-rain{width:1px;height:1.7cqh;min-height:10px;border-radius:0;background:linear-gradient(transparent,#a9bccd);rotate:10deg;animation-name:vl-pour}
+.vl-spark{background:#ffe2a0;box-shadow:0 0 7px 1px #ffb054;animation-name:vl-ascend}
+.vl-dust{background:#f1ede3;animation-name:vl-sift}
+@keyframes vl-drift{0%{opacity:0;transform:translate(0,0)}20%{opacity:.95}80%{opacity:.8}100%{opacity:0;transform:translate(5cqw,-4cqh)}}
+@keyframes vl-waft{0%{opacity:0;transform:translate(0,0)}35%{opacity:.2}100%{opacity:0;transform:translate(9cqw,-3cqh)}}
+@keyframes vl-sift{0%{opacity:0;transform:translate(0,0)}15%{opacity:.85}85%{opacity:.75}100%{opacity:0;transform:translate(-2cqw,24cqh)}}
+@keyframes vl-rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}100%{opacity:0;transform:translate(1.5cqw,-22cqh)}}
+@keyframes vl-pour{0%{opacity:0;transform:translate(0,0)}12%{opacity:.3}88%{opacity:.3}100%{opacity:0;transform:translate(-5cqh,38cqh)}}
+@keyframes vl-ascend{0%{opacity:0;transform:translate(0,0)}12%{opacity:.95}70%{opacity:.7}100%{opacity:0;transform:translate(-1cqw,-42cqh)}}
+@media (prefers-reduced-motion:reduce){.vl-air{display:none}}
 @keyframes vl-landfall{from{opacity:0}to{opacity:1}}
 @keyframes vl-soar{0%{left:-10%;transform:translateY(0)}50%{transform:translateY(25px)}100%{left:110%;transform:translateY(-15px)}}
 @keyframes vl-glide{from{transform:scaleY(.45)}to{transform:scaleY(1.08)}}
